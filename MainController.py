@@ -21,7 +21,7 @@ from reproduction.ReproductionController import ReproductionController
 from reproduction.Weighted import Weighted
 from reproduction.Deterministic import Deterministic
 from reproduction.Probabilistic import Probabilistic
-
+from reproduction.Optimizing import Optimizing
 
 from resource.ResourceFunctionController import ResourceFunctionController
 from resource.StepResourceFunction import StepResourceFunction
@@ -125,7 +125,7 @@ class MainCotroller:
     def __get_reproduction(self):
         reproductions = ReproductionController.__subclasses__()
         try:
-            self.reproduction_controller = [r(self.param_handler, self.neighbour_controller) for r in reproductions if r.__name__ == self.param_handler.reproduction_strategy_name][0]
+            self.reproduction_controller = [r(self.param_handler, self.neighbour_controller, self.problem_controller) for r in reproductions if r.__name__ == self.param_handler.reproduction_strategy_name][0]
         except IndexError:
             exit("There is no reproduction strategy named {}. Make sure, that reproduction name is the same as class name and class is included at the top of the file".format(self.param_handler.reproduction_strategy_name))
 

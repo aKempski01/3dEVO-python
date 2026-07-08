@@ -55,6 +55,35 @@ class ProblemController(ABC):
 
 
 
+
+    def fitness_for_point(self, game_matrix: np.ndarray, indices: np.ndarray[int]) -> float:
+        if len(indices.shape) != 1:
+            raise ValueError("Wrong size of indices. The shape shall be (2,), or (3,).")
+
+        res = 0
+        if self.param_handler.num_dim == 2:
+            neighbours = self.neighbour_controller.get_cell_neighbours_2d(indices[0], indices[1])
+            for i in range(self.param_handler.num_phenotypes):
+                for j in range(self.param_handler.num_phenotypes):
+                    f = self.fitness_problem(i, j, (indices[0], indices[1])) * game_matrix[indices[0], indices[1], i].copy()
+                    for n in neighbours:
+                        res += f * game_matrix[n[0], n[1], j].copy()
+            return res
+
+        elif self.param_handler.num_dim == 3:
+            neighbours = self.neighbour_controller.get_cell_neighbours_3d(indices[0], indices[1], indices[2])
+            res = 0
+            for i in range(self.param_handler.num_phenotypes):
+                for j in range(self.param_handler.num_phenotypes):
+                    f = self.fitness_problem(i, j, (indices[0], indices[1], indices[2])) * game_matrix[indices[0], indices[1], indices[2], i].copy()
+                    if f != 0:
+                        for n in neighbours:
+                            res += f * game_matrix[n[0], n[1], n[2], j].copy()
+            return res
+        else:
+            raise ValueError("Number of dimensions not supported.")
+
+
     def fitness_2d(self, game_matrix: np.ndarray, indices):
         if self.param_handler.parallel:
             with Pool(processes=self.param_handler.num_cpu) as pool:

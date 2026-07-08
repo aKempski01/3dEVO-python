@@ -1,21 +1,21 @@
-experiment_name: take_01
+experiment_name: take
 
 save_history: True
 
-num_epochs: 50
+num_epochs: 100
 population_length: 10
 num_dim: 2
 
 #True False
-run_in_parallel: True
-num_cpu: 4
+run_in_parallel: False
+num_cpu: 2
 
 # Synch; Asynch; SemiSynch
 mortality_strategy: SemiSynch
 
 mortality_rate: 0.05
 
-#Deterministic; Probabilistic; Weighted
+#Deterministic; Probabilistic; Weighted; Optimizing
 reproduction_strategy_name: Deterministic
 
 num_cells_for_mean: 3
@@ -25,7 +25,7 @@ num_cells_for_mean: 3
 spatiality_strategy: SPATIAL
 
 #Moore, VonNeumann
-neighbourhood_type: Moore
+neighbourhood_type: VonNeumann
 
 
 
@@ -49,7 +49,7 @@ initial_matrix: None
 initial_probability:
   Hawk: 0.5
   Dove: 0.5
-#
+
 #initial_probability:
 #  K: 0.5
 #  M: 0.5
@@ -59,14 +59,12 @@ initial_probability:
 
 
 # None, StepResourceFunction, CosResourceFunction, LinearResourceFunction, ReciprocalResourceFunction, QuadraticResourceFunction, SingleStepResourceFunction
-chosen_resource_function: SingleStepResourceFunction
+chosen_resource_function: None
 resource_function_params:
   mode: time
 
   resource_phenotypes:
     ph1: Hawk
-
-
 
 
   step_initial_value: 0

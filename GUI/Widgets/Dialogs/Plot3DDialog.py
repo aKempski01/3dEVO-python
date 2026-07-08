@@ -37,7 +37,6 @@ class MplCanvas(FigureCanvasQTAgg):
         ax = self.fig.add_subplot(111, projection='3d')
 
         for i in range(len(indices)):
-
             arr_bin = arr.copy()
             arr_bin[arr_bin > cut_offs[i]] = 1
             arr_bin[arr_bin != 1] = 0
@@ -129,6 +128,7 @@ class PlotWidget(QDialog):
         super().__init__()
         self.matrix = matrix
         self.chosen_exp_name = logic_handler.chosen_exp
+        self.phenotype_names = logic_handler.param_handler.phenotype_names
         self.displayed_epoch = displayed_epoch
 
         layout = QVBoxLayout()
@@ -145,7 +145,7 @@ class PlotWidget(QDialog):
 
         options_collapsible = QCollapsible("Select phenotypes")
         self.options = []
-        for idx, name in logic_handler.param_handler.phenotype_names.items():
+        for idx, name in self.phenotype_names.items():
             self.options.append(OptionsRow(idx, name, logic_handler.param_handler.spatiality_strategy == SpatialityStrategy.MIXED))
 
         for o in self.options:
